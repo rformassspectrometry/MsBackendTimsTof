@@ -5,19 +5,20 @@
 \title{Convert ion mobility to collision cross section}
 \usage{
 ionMobilityToCrossSection(
-  charge,
   ion_mass,
   K0,
+  charge = 1,
   molWeightGas = 28.0134,
   roomTemp = 305
 )
 }
 \arguments{
-\item{charge}{\code{numeric} with ion charge. Its absolute value is used.}
-
 \item{ion_mass}{\code{numeric} with ion mass, \strong{not} the m/z value.}
 
 \item{K0}{\code{numeric} with reduced ion mobility K0 (\strong{not} 1/K0).}
+
+\item{charge}{\code{numeric} with ion charge. Its absolute value is used.
+(Default: \code{1})}
 
 \item{molWeightGas}{\code{numeric(1)} with molecular weight of drift gas. Default
 is Nitrogen2 (\verb{N2 = 14,0067*2 = 28.0134})}

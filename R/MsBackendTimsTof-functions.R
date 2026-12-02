@@ -725,11 +725,12 @@ setup_converter_library <- function(opensource = TRUE, path = NULL,
 #' cross section (CCS).
 #' The code is based on the method provided by Bruker.
 #'
-#' @param charge `numeric` with ion charge. Its absolute value is used.
-#'
 #' @param ion_mass `numeric` with ion mass, **not** the m/z value.
 #'
 #' @param K0 `numeric` with reduced ion mobility K0 (**not** 1/K0).
+#'
+#' @param charge `numeric` with ion charge. Its absolute value is used.
+#'     (Default: `1`)
 #'
 #' @param molWeightGas `numeric(1)` with molecular weight of drift gas. Default
 #'     is Nitrogen2 (`N2 = 14,0067*2 = 28.0134`)
@@ -749,7 +750,7 @@ setup_converter_library <- function(opensource = TRUE, path = NULL,
 #' ionMobilityToCrossSection(ion_charge, ion_mass, K0)
 #'
 #' @export
-ionMobilityToCrossSection <- function(charge, ion_mass, K0,
+ionMobilityToCrossSection <- function(ion_mass, K0, charge = 1,
                                       molWeightGas = 28.0134, roomTemp = 305) {
     if (!inherits(charge, "numeric"))
         stop("`charge` must be `numeric`.")
@@ -761,6 +762,9 @@ ionMobilityToCrossSection <- function(charge, ion_mass, K0,
         stop("`molWeightGas` must be `numeric`.")
     if (!inherits(roomTemp, "numeric"))
         stop("`roomTemp` must be `numeric`.")
+
+    if (length(K0) != length(charge))
+        charge <- rep(charge[1], length(K0))
     ## Precomputent physical constant and unit conversion
     conversionFactor <- 18509.863216340458
 
